@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Reading Time Calculator</h1>
+        <p>By Ofi Khan</p>
+    </div>
+
+    <div class="tab-container">
+        <div class="tab active" data-tab="current-page">Current Page</div>
+        <div class="tab" data-tab="text-input">Text Input</div>
+        <div class="tab" data-tab="url-input">URL</div>
+    </div>
+
+    <div class="tab-content active" id="current-page">
+        <button class="btn" id="analyzeCurrentPage">Analyze Current Page</button>
+        <div id="results-current-page"></div>
+    </div>
+
+    <div class="tab-content" id="text-input">
+        <div class="input-group">
+            <textarea id="textArea" placeholder="Paste the text you want to analyze..."></textarea>
+        </div>
+        <button class="btn" id="analyzeText">Analyze Text Input</button>
+        <div id="results-text-input"></div>
+    </div>
+
+    <div class="tab-content" id="url-input">
+        <div class="input-group">
+            <input type="url" id="urlInput" placeholder="https://example.com">
+        </div>
+        <button class="btn" id="analyzeUrl">Analyze URL</button>
+        <div id="results-url-input"></div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
