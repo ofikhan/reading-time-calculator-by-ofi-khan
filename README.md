@@ -7,6 +7,9 @@ A Chrome extension that calculates reading time, character count, word count, se
 - ✅ **Current Page Analysis**: Analyze the content of the currently active web page
 - ✅ **Text Input Analysis**: Paste any text and get instant statistics
 - ✅ **URL Analysis**: Enter any URL to analyze its content
+- ✅ **Context Menu Support**:
+  - Right-click any page → *Open Reading Time Calculator* → instantly analyzes the page
+  - Select any text → *Open Reading Time Calculator* → analyzes only the selected text in the *Text Input* tab
 - ✅ **Comprehensive Statistics**: 
   - Character count
   - Word count  
@@ -15,6 +18,7 @@ A Chrome extension that calculates reading time, character count, word count, se
   - Average words per sentence
   - Average sentences per paragraph
   - Estimated reading time (based on 250 words/minute)
+- ✅ **Most Used Words**: Displays a frequency table of the most common words from the analyzed text
 - ✅ **Quick Summary**: Automatically generated summary of the content
 - ✅ **Beautiful UI**: Modern gradient design with smooth animations
 
@@ -45,18 +49,29 @@ A Chrome extension that calculates reading time, character count, word count, se
 4. Click "Analyze URL" button
 5. The extension will fetch and analyze the content
 
+### Using Context Menu
+1. Right-click anywhere on a webpage
+   - Select **Open Reading Time Calculator** → extension opens with full page analysis
+2. Select some text, right-click
+   - Select **Open Reading Time Calculator** → extension opens in *Text Input* tab with analysis of selected text
+
 ## Technical Details
 
 ### Files Structure
 ```
 reading-time-calculator/
-├── manifest.json      # Extension configuration
-├── popup.html        # Main UI interface
+├── manifest.json     # Extension configuration and permissions
+├── popup.html        # Main popup interface with tabbed layout
+├── popup.css         # Modern styling for popup interface
 ├── popup.js          # Main functionality and logic
 ├── content.js        # Content extraction from web pages
-├── icon16.png        # 16x16 icon (optional)
-├── icon48.png        # 48x48 icon (optional)
-└── icon128.png       # 128x128 icon (optional)
+├── background.js     # Background script for context menu
+├── icons/            # Extension icons (16x16, 32x32 and 128x128)
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+├── LICENSE            # MIT License
+└── README.md          # This file
 ```
 
 ### How It Works
@@ -67,15 +82,25 @@ reading-time-calculator/
    - Characters: Total character count including spaces
    - Words: Split by whitespace and filtered for non-empty words
    - Sentences: Split by sentence-ending punctuation (. ! ?)
+   - Paragraphs: Split by line breaks (\n)
    - Reading Time: Based on average reading speed of 250 words per minute
 
-3. **Summary Generation**: Creates extractive summaries by selecting key sentences from the beginning, middle, and end of the content.
+3. **Most Used Words**: Extracts the most frequent words from the analyzed content and displays them with counts and percentage frequencies.
+
+4. **Summary Generation**: Creates extractive summaries by selecting key sentences from the beginning, middle, and end of the content.
 
 ### Browser Permissions
 
 The extension requires the following permissions:
-- `activeTab`: To access content of the currently active tab
-- `scripting`: To inject content extraction scripts
+
+- `activeTab`: To access content of the currently active tab  
+- `scripting`: To inject content extraction scripts  
+- `contextMenus`: To enable right-click context menu options for quick analysis  
+- `storage`: Required for context menu functionality. Used to temporarily store the action (analyze page or selected text) and selected content, so the popup can automatically analyze it when opened.  
+  - Data stored: `contextAction`, `selectedText`, and a timestamp  
+  - Storage is **local only** (never synced or uploaded)  
+  - Data is **temporary** and automatically cleared within a few seconds  
+
 
 ## Troubleshooting
 
@@ -106,14 +131,16 @@ May have limited functionality on:
 
 ## Version History
 
-### v1.0
+### Version 1.0
 - Initial release
 - Current page analysis
 - Text input analysis  
 - URL analysis
 - Reading time calculation
-- Word, character, sentence, and paragraph counting   
+- Word, character, sentence, and paragraph counting  
+- Most Used Words feature to display word frequency statistics 
 - Quick summary generation
+- Context Menu Support for analyzing current page or selected text directly from right-click menu
 - Modern UI design
 
 ## Developer
